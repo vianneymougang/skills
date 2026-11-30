@@ -13,6 +13,7 @@ npx skills add vianneymougang/skills
 | Skill | What it does |
 | --- | --- |
 | [`ux-psychology`](skills/ux-psychology) | Psychology-based UI/UX principles for designing and auditing interfaces |
+| [`product-map`](skills/product-map) | Object model, navigation and key journeys that keep an app one product instead of a stack of feature modules |
 
 ## ux-psychology
 
