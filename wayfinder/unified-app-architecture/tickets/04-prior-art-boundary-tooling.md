@@ -1,7 +1,7 @@
 # Prior art: tooling that enforces architecture boundaries
 
 Type: research
-Status: open
+Status: claimed
 Blocked by: —
 
 ## Question

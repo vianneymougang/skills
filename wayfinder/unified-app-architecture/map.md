@@ -22,6 +22,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Prior art: Feature-Sliced Design](tickets/01-prior-art-feature-sliced-design.md): adopt downward imports, public API and segments; FSD treats entity relations as a smell, so references need our own `objects/<x>/ref` entry and registry.
 - [Prior art: object-model UIs and reference components](tickets/02-prior-art-object-model-and-references.md): one reference component with a real URL, representation declared by the target, explicit access states, keyboard preview, batched resolution per type; eight guarantees proposed.
 - [Conceptual foundations of connected interfaces](tickets/13-conceptual-foundations.md): identity and addressability are the best-supported concepts; inverse relations checkable via OData partners with a one-way marker; reference states from HTTP; registry as Dexter storage plus resolver; object-first itself is weakly evidenced.
+- [Data consistency across views: concepts and prior art](tickets/03-prior-art-data-consistency.md): five guarantees, three client-side and two on the API; TanStack Query needs a key discipline, TanStack DB collections can serve as identity map; three levels for the generic case.
 
 ## Not yet specified
 
