@@ -6,6 +6,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 
 ## Notes
 
+- Research is concept-first: established models, patterns and literature are the sources; products only illustrate a concept.
 - Domain: front-end architecture for web apps. Conceptual base: OOUX (objects, relationships, attributes, one representation per object). Prior discussion: `research/product-unification.md`, `research/product-map-ooux-review.md`.
 - Skills to consult: `grilling` for decisions, `research` for research tickets, `codebase-design` for module shape, `domain-modeling` to record ADRs in `docs/adr/`, `prototype` for a throwaway answer to a design question.
 - Stacks: concept framework-agnostic; reference implementation in React (worksiteos, TanStack Query); Angular checked on paper for transposition.
@@ -20,6 +21,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Baseline of worksiteos](tickets/05-worksiteos-baseline.md): already split by object for data; references are plain text (11 vs 2 links), client is a ghost object, 2 inverse relations missing. Good pilot.
 - [Prior art: Feature-Sliced Design](tickets/01-prior-art-feature-sliced-design.md): adopt downward imports, public API and segments; FSD treats entity relations as a smell, so references need our own `objects/<x>/ref` entry and registry.
 - [Prior art: object-model UIs and reference components](tickets/02-prior-art-object-model-and-references.md): one reference component with a real URL, representation declared by the target, explicit access states, keyboard preview, batched resolution per type; eight guarantees proposed.
+- [Conceptual foundations of connected interfaces](tickets/13-conceptual-foundations.md): identity and addressability are the best-supported concepts; inverse relations checkable via OData partners with a one-way marker; reference states from HTTP; registry as Dexter storage plus resolver; object-first itself is weakly evidenced.
 
 ## Not yet specified
 

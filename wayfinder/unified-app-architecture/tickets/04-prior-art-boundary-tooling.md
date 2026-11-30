@@ -6,4 +6,4 @@ Blocked by: —
 
 ## Question
 
-Which tools enforce module and layer boundaries in React and Angular codebases (eslint-plugin-boundaries, Steiger, Nx module boundaries, dependency-cruiser, Angular-specific options), how mature is each, and which can express rules like 'features import objects only through their public index' and 'only object modules call the API'?
+Which concepts make an architecture rule hold over time rather than by memory: architectural fitness functions (Ford, Parsons, Kua, Building Evolutionary Architectures), dependency rules and layered or hexagonal boundaries, public module interfaces? Then which tools implement them for React and Angular codebases (eslint-plugin-boundaries, Steiger, Nx module boundaries, dependency-cruiser, Angular options), how mature each is, and which can express 'features import objects only through their public entry' and 'only object modules call the API'?
