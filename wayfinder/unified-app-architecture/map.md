@@ -11,12 +11,15 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - Stacks: concept framework-agnostic; reference implementation in React (worksiteos, TanStack Query); Angular checked on paper for transposition.
 - Scope: front end only, with explicit requirements on the API. Quality bar for publishing: quality scenarios as automated tests, architecture rules enforced by lint, trial migration of worksiteos without regression.
 - The public version must not depend on the author's personal workflow; personal bindings live in the author's own rules.
+- Research tickets run in subagents on the Sonnet model.
 - Conversation in French; code, file names and skill files in English.
 - `product-map` v1 stays until replaced; the new skill takes its name. `interaction-details` stays separate.
 
 ## Decisions so far
 
 - [Baseline of worksiteos](tickets/05-worksiteos-baseline.md): already split by object for data; references are plain text (11 vs 2 links), client is a ghost object, 2 inverse relations missing. Good pilot.
+- [Prior art: Feature-Sliced Design](tickets/01-prior-art-feature-sliced-design.md): adopt downward imports, public API and segments; FSD treats entity relations as a smell, so references need our own `objects/<x>/ref` entry and registry.
+- [Prior art: object-model UIs and reference components](tickets/02-prior-art-object-model-and-references.md): one reference component with a real URL, representation declared by the target, explicit access states, keyboard preview, batched resolution per type; eight guarantees proposed.
 
 ## Not yet specified
 
