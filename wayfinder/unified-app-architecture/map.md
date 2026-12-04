@@ -24,6 +24,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Conceptual foundations of connected interfaces](tickets/13-conceptual-foundations.md): identity and addressability are the best-supported concepts; inverse relations checkable via OData partners with a one-way marker; reference states from HTTP; registry as Dexter storage plus resolver; object-first itself is weakly evidenced.
 - [Data consistency across views: concepts and prior art](tickets/03-prior-art-data-consistency.md): five guarantees, three client-side and two on the API; TanStack Query needs a key discipline, TanStack DB collections can serve as identity map; three levels for the generic case.
 - [Tooling that enforces architecture boundaries](tickets/04-prior-art-boundary-tooling.md): rules must fail in CI to resist erosion; eslint-plugin-boundaries recommended (tested), dependency-cruiser as second check; registry completeness is a type plus a unit test, not a lint rule.
+- [Quality scenarios](tickets/06-quality-scenarios.md): eleven Given/When/Then scenarios with a numeric measure, run as tests parameterized by the registry; only half of information scent stays manual; zero violations on the structural track, a ratchet on the incremental track.
 
 ## Not yet specified
 
