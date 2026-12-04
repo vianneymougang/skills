@@ -14,6 +14,7 @@ npx skills add vianneymougang/skills
 | --- | --- |
 | [`ux-psychology`](skills/ux-psychology) | Psychology-based UI/UX principles for designing and auditing interfaces |
 | [`product-map`](skills/product-map) | Object model, navigation and key journeys that keep an app one product instead of a stack of feature modules |
+| [`interaction-details`](skills/interaction-details) | Catalog of small web interaction behaviors (submenu safe triangle, hover intent, focus restoration, undo over confirm, prefetch on intent), each with the primitive that ships it and a check |
 
 ## ux-psychology
 
