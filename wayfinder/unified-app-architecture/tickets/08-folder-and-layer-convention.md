@@ -19,7 +19,7 @@ Resolved on 2026-12-06 by grilling. The choice of our own convention over Featur
 **Import rules**, all checkable on the import graph:
 
 1. A layer imports only the layers below it.
-2. A slice is imported only through its `index.ts`, with named exports and no `export *`.
+2. A slice is imported only through its `index.ts`, with named exports and no `export *`. (Extended by [Linkage rules](10-linkage-rules.md): an object's writes leave through `objects/<x>/write/index.ts`, imported only by `features/<x>/*`.)
 3. Two slices of the same layer do not import each other. Pages compose features through slots or props.
 4. Exception to rule 3: an object may import another object, but only through its `ref`.
 5. A `ref` imports no other object, so references stay leaves of the graph and cannot form cycles.

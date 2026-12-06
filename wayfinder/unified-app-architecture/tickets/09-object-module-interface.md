@@ -43,6 +43,8 @@ relations: [{
 }]
 ```
 
+[Linkage rules](10-linkage-rules.md) supersedes the `oneWay` form with a closed list of causes, and adds `create: none`.
+
 - **Many-to-many.** A link with its own data becomes an object type (`assignment`) with two many-to-one relations. A bare link is declared by the module whose form edits the set or, if both do, by the one that depends on the other to exist in the product. The declaring module supplies both sections.
 - **Polymorphic.** The relation targets a trait, and each target type lists its traits in its own descriptor (`traits: ['commentable']`). The target still imports nothing from the source.
 

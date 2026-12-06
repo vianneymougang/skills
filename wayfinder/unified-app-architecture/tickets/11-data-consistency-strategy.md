@@ -14,3 +14,5 @@ Input from [Conceptual foundations](13-conceptual-foundations.md): TanStack Quer
 Input from [Quality scenarios](06-quality-scenarios.md): the strategy must make scenarios 1, 2 and 10 pass; it also decides whether a change by another user or in another tab must show without reload.
 
 Input from [Object module interface](09-object-module-interface.md): each object exports `resolve(ids)`, returning a summary or a state per id; decide how it is batched and cached, and how summaries stay in step with detail and list queries.
+
+Input from [Linkage rules](10-linkage-rules.md): rule 6 (same data) is stated there and its mechanism decided here; after creation in context, the new row must be present in the origin section when focus moves to it.

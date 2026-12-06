@@ -28,6 +28,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Where the object model lives](tickets/07-where-the-object-model-lives.md): document authoritative before code, then a distributed, data-only registry with the document section generated from it; minimal descriptor, `detailView: none` needs a reason; a relation is declared once by the key holder, which also supplies the inverse section; glossary holds meaning, registry structure.
 - [Folder and layer convention](tickets/08-folder-and-layer-convention.md): own convention on FSD's mechanics, five layers with `objects/` mandatory; seven import rules; contract in `shared/object-registry`, descriptor in `objects/<x>/ref/index.ts`, assembly and related-sections table in `app/`; detail views are pages; eslint-plugin-boundaries alone, disabling its rules forbidden.
 - [Object module interface](tickets/09-object-module-interface.md): only `ref` is mandatory, link and preview are generic; batched `resolve(ids)` wired by `app/`; traits for polymorphic relations, a data-carrying many-to-many link becomes an object; uniform section props, seven reference states, three API requirements.
+- [Linkage rules](tickets/10-linkage-rules.md): six checkable rules; plain-text mentions allowed in four cases; inverse required unless `no-view`, `audit` or `catch-all`; writes only through `objects/<x>/write`; creation in context mandatory and returns to the origin; open mode set by the target type.
 
 ## Not yet specified
 
