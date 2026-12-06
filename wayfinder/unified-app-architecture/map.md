@@ -25,6 +25,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Data consistency across views: concepts and prior art](tickets/03-prior-art-data-consistency.md): five guarantees, three client-side and two on the API; TanStack Query needs a key discipline, TanStack DB collections can serve as identity map; three levels for the generic case.
 - [Tooling that enforces architecture boundaries](tickets/04-prior-art-boundary-tooling.md): rules must fail in CI to resist erosion; eslint-plugin-boundaries recommended (tested), dependency-cruiser as second check; registry completeness is a type plus a unit test, not a lint rule.
 - [Quality scenarios](tickets/06-quality-scenarios.md): eleven Given/When/Then scenarios with a numeric measure, run as tests parameterized by the registry; only half of information scent stays manual; zero violations on the structural track, a ratchet on the incremental track.
+- [Where the object model lives](tickets/07-where-the-object-model-lives.md): document authoritative before code, then a distributed, data-only registry with the document section generated from it; minimal descriptor, `detailView: none` needs a reason; a relation is declared once by the key holder, which also supplies the inverse section; glossary holds meaning, registry structure.
 
 ## Not yet specified
 
