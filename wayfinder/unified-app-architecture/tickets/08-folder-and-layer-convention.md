@@ -30,7 +30,7 @@ Resolved on 2026-12-06 by grilling. The choice of our own convention over Featur
 
 - Descriptor contract and the generic `<ObjectRef type id>` component: `shared/object-registry/`.
 - One descriptor per object: `objects/<x>/ref/index.ts`, a folder, so every public entry has the same `index.ts` shape. It holds the descriptor, the type, the route builder and at most a thin `XLink`.
-- Registry assembly: `app/registry.ts`, checked by `satisfies Record<ObjectType, ObjectDescriptor>`.
+- Registry assembly: `app/registry.ts`, checked by `satisfies Record<ObjectType, ObjectDescriptor>` (superseded by [Object module interface](09-object-module-interface.md): `ObjectType` is derived from this file).
 - Inverse related sections: the component lives in the key-holding module (`objects/expense/ui/ExpensesForProject`) and leaves through its `index.ts`, not `ref`. `app/` mounts a `relatedSections` table keyed by relation id; the target's detail page reads it through the slot without importing the source. Descriptors stay data only.
 - Detail view: one page per object type, `pages/<x>-detail/`, because a detail view shows actions, which are features, and `objects` cannot import `features`. A unit test checks exactly one detail page per registry type, except `detailView: none`.
 

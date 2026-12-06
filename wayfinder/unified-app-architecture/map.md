@@ -27,6 +27,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Quality scenarios](tickets/06-quality-scenarios.md): eleven Given/When/Then scenarios with a numeric measure, run as tests parameterized by the registry; only half of information scent stays manual; zero violations on the structural track, a ratchet on the incremental track.
 - [Where the object model lives](tickets/07-where-the-object-model-lives.md): document authoritative before code, then a distributed, data-only registry with the document section generated from it; minimal descriptor, `detailView: none` needs a reason; a relation is declared once by the key holder, which also supplies the inverse section; glossary holds meaning, registry structure.
 - [Folder and layer convention](tickets/08-folder-and-layer-convention.md): own convention on FSD's mechanics, five layers with `objects/` mandatory; seven import rules; contract in `shared/object-registry`, descriptor in `objects/<x>/ref/index.ts`, assembly and related-sections table in `app/`; detail views are pages; eslint-plugin-boundaries alone, disabling its rules forbidden.
+- [Object module interface](tickets/09-object-module-interface.md): only `ref` is mandatory, link and preview are generic; batched `resolve(ids)` wired by `app/`; traits for polymorphic relations, a data-carrying many-to-many link becomes an object; uniform section props, seven reference states, three API requirements.
 
 ## Not yet specified
 
@@ -34,8 +35,8 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - Transposition of the rules to Angular.
 - Junction with `interaction-details` (peek, return to origin, prefetch inside the link component).
 - Split between the public skill and the personal layer.
-- Exact API contract the architecture expects (inverse relations, batched related objects, per-object permissions).
-- Which design question, if any, needs a throwaway prototype before the spec.
+- Exact API contract the architecture expects (inverse relations, batched related objects, per-object permissions); first three requirements in [Object module interface](tickets/09-object-module-interface.md).
+- Which design question, if any, needs a throwaway prototype before the spec; candidate: whether `ObjectType` derived from `app/registry.ts` compiles without a type cycle.
 
 ## Out of scope
 
