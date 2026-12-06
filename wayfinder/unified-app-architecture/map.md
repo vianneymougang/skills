@@ -30,15 +30,11 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Object module interface](tickets/09-object-module-interface.md): only `ref` is mandatory, link and preview are generic; batched `resolve(ids)` wired by `app/`; traits for polymorphic relations, a data-carrying many-to-many link becomes an object; uniform section props, seven reference states, three API requirements.
 - [Linkage rules](tickets/10-linkage-rules.md): six checkable rules; plain-text mentions allowed in four cases; inverse required unless `no-view`, `audit` or `catch-all`; writes only through `objects/<x>/write`; creation in context mandatory and returns to the origin; open mode set by the target type.
 - [Data consistency strategy](tickets/11-data-consistency-strategy.md): a contract rather than a cache technology; references hold ids and read one summary per object; writes announce changed types, readers declare dependencies; confirmed by the server by default; other tabs notified, other users within a bounded delay.
+- [Incremental track scope](tickets/12-incremental-track-scope.md): for a team that edits only its screens; a test-only inventory replaces the registry; rules checked by visible effects; a list of known violations that may only shrink, exceptions aside; a report of fixes and requests, without a refactor.
 
 ## Not yet specified
 
-- Migration plan for an existing app, object by object, with redirects of old routes.
-- Transposition of the rules to Angular.
-- Junction with `interaction-details` (peek, return to origin, prefetch inside the link component).
-- Split between the public skill and the personal layer.
-- Exact API contract the architecture expects (inverse relations, batched related objects, per-object permissions); requirements 1 to 3 in [Object module interface](tickets/09-object-module-interface.md), 4 to 6 in [Data consistency strategy](tickets/11-data-consistency-strategy.md).
-- Which design question, if any, needs a throwaway prototype before the spec; candidate: whether `ObjectType` derived from `app/registry.ts` compiles without a type cycle.
+Nothing at present.
 
 ## Out of scope
 
