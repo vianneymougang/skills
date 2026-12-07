@@ -30,13 +30,13 @@ Resolved on 2026-12-06 by grilling. Two choices are recorded as ADRs: [reference
 - A view keeps the id of a related object and shows its name through `ObjectRef`, which reads the summary at `[type, 'summary', id]`. It never displays a label copied into its own payload.
 - A frozen value, such as the client name on an issued invoice, is an attribute of the invoice and does not follow a rename. It appears only on the printed or PDF document; the screen shows a link with the current name. The two can differ after a rename.
 - One batcher in `shared` collects ids for 10 ms, removes duplicates and calls `resolve(ids)` once per type, at most 100 ids per call. Rows mounted later form a new batch.
-- Lists, details and summaries included by the API fill a missing summary and never overwrite an existing one, so a slow, old response cannot replace a newer value.
+- Lists, details and summaries included by the API fill a missing summary. They overwrite an existing one only if their request started after that summary was last updated. A response whose request started before an announcement on its type fills nothing. So a slow, old response cannot replace a newer value, and a newer one is not ignored ([Registry types and batcher prototype](16-registry-types-and-batcher-prototype.md)).
 
 **Writes.**
 
-- A write lists the types it changes (`changes: ['quote', 'invoice']`). A query that depends on other types lists them (`dependsOn: ['invoice']`). The announcement marks stale every query of the changed types and every query that depends on them, and reloads those on screen.
+- A write lists the types it changes (`changes: ['quote', 'invoice']`). A query that depends on other types lists them (`dependsOn: ['invoice']`). The announcement marks stale every query of the changed types and every query that depends on them, and reloads those on screen. Affected queries already loading at that moment are reloaded again once they finish, because TanStack Query reuses a first load in flight, which may hold the old value.
 - Writes are defined in `objects/<x>/write` and called by `features/<x>`, as [Linkage rules](10-linkage-rules.md) requires. A write on several types belongs to the object it produces.
-- By default the action stays pending until the server has answered and the visible views have reloaded. Scenarios 1 and 2 are measured at that point. If the write succeeds and a reload fails, the action is still a success and the view shows its own error.
+- By default the action stays pending until the server has answered and the visible views have reloaded. The wait for reloads is capped at 2 s after the server's answer; reloads then continue in the background. Scenarios 1 and 2 are measured when the action ends. If the write succeeds and a reload fails, the action is still a success and the view shows its own error.
 - Optimistic display is allowed for a frequent, reversible gesture (check, reorder), with rollback; never for an amount, a status change or a creation. Offline entry keeps its own queue.
 - After creation in context, the section pins the new row on top until the user leaves the page, even beyond its limit. It uses the object returned by the creation or reads it by id; if that read fails, the row is a link in the `failed` state.
 
@@ -56,4 +56,4 @@ Resolved on 2026-12-06 by grilling. Two choices are recorded as ADRs: [reference
 **Handed on.**
 - [Incremental track scope](12-incremental-track-scope.md): which of these checks apply without the architecture.
 - Trial migration: three worksiteos field screens use both Electric and Query; check whether any reads one type from both.
-- Spec: none of this has been prototyped; the batcher and the dependency-based invalidation are the parts to test first.
+- Spec: the batcher and the dependency-based invalidation were tested in [Registry types and batcher prototype](16-registry-types-and-batcher-prototype.md); the rest has not been prototyped.

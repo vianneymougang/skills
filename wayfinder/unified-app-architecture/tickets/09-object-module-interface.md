@@ -27,7 +27,7 @@ Resolved on 2026-12-06 by grilling. The extension of relation ownership to many-
 
 **Reference resolution.** Each object exports `resolve(ids)` from `index.ts`. For each id it returns a summary (label and preview fields) or a state. `app/` wires these functions into a `resolvers` table provided by context, as it does for `relatedSections`, because descriptors hold data only and `shared` imports no object. Resolution is batched per type (scenario 10); caching belongs to [Data consistency strategy](11-data-consistency-strategy.md).
 
-**`ObjectType` comes from the assembly.** It is derived from `app/registry.ts` and reaches `shared` through TypeScript interface augmentation (the pattern of TanStack Router's `Register`), so adding an object edits nothing in `shared`. This replaces `satisfies Record<ObjectType, ObjectDescriptor>`, which would be circular; the completeness unit test covers it. Not compiled yet: descriptors that name `ObjectType` in their relations could still create a type cycle.
+**`ObjectType` comes from the assembly.** It is derived from `app/registry.ts` and reaches `shared` through TypeScript interface augmentation (the pattern of TanStack Router's `Register`), so adding an object edits nothing in `shared`. This replaces `satisfies Record<ObjectType, ObjectDescriptor>`, which would be circular; the completeness unit test covers it. A descriptor names its relation targets and traits as plain strings, because naming `ObjectType` there is a type cycle; `app/registry.ts` checks them all ([Registry types and batcher prototype](16-registry-types-and-batcher-prototype.md)).
 
 **Relations.** Full form, in the key holder's descriptor:
 
@@ -81,4 +81,4 @@ An API that answers 404 instead of 403 to hide existence yields `unknown`.
 **Handed on.**
 - [Data consistency strategy](11-data-consistency-strategy.md): caching and batching behind `resolve`.
 - [Linkage rules](10-linkage-rules.md): creation in context goes through `createAction`.
-- Fog: the three API requirements start the API contract; the `ObjectType` augmentation is a prototype candidate.
+- Fog: the three API requirements start the API contract.

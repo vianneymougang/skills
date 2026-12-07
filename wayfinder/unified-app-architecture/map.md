@@ -31,6 +31,7 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - [Linkage rules](tickets/10-linkage-rules.md): six checkable rules; plain-text mentions allowed in four cases; inverse required unless `no-view`, `audit` or `catch-all`; writes only through `objects/<x>/write`; creation in context mandatory and returns to the origin; open mode set by the target type.
 - [Data consistency strategy](tickets/11-data-consistency-strategy.md): a contract rather than a cache technology; references hold ids and read one summary per object; writes announce changed types, readers declare dependencies; confirmed by the server by default; other tabs notified, other users within a bounded delay.
 - [Incremental track scope](tickets/12-incremental-track-scope.md): for a team that edits only its screens; a test-only inventory replaces the registry; rules checked by visible effects; a list of known violations that may only shrink, exceptions aside; a report of fixes and requests, without a refactor.
+- [Registry types and batcher prototype](tickets/16-registry-types-and-batcher-prototype.md): naming `ObjectType` in descriptors is a type cycle, so targets are strings checked in `app/registry.ts`; batcher and invalidation work, with fixes for three stale-value cases and a 2 s cap on the wait for reloads.
 
 ## Not yet specified
 
