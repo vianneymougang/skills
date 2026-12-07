@@ -40,7 +40,7 @@ Six rules. Every exception is written in code with a reason; those held in the r
 - `audit`: the relation records who acted (`createdBy`).
 - `catch-all`: nearly every object points to the same target (company, currency), so the inverse would repeat the global list.
 
-Refused: "too many items" (the section shows 5 and "See all"), "not allowed to see it" (`readPermission` hides the section), "the API does not provide it" (recorded as an API gap, see [Object module interface](09-object-module-interface.md)).
+Refused: "too many items" (the section shows 5 and "See all"), "not allowed to see it" (`readPermission` hides the section), "the API does not provide it" (recorded as an API gap, see [API contract](15-api-contract.md)).
 
 **3. Edit in the right place.** From another object's view, the user follows the link or opens the object's own form in place. No local form. Changing which client a project has edits the project, which holds the key. Each object's writes leave through `objects/<x>/write/index.ts`, imported only by `features/<x>/*`. An action on two objects (quote to invoice) belongs to the object it produces. Not yet tested in eslint-plugin-boundaries.
 

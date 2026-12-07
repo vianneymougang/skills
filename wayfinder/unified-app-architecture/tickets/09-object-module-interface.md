@@ -76,7 +76,7 @@ The section loads its own data and handles its loading, error and empty states. 
 
 An API that answers 404 instead of 403 to hide existence yields `unknown`.
 
-**API requirements.** (1) Batched summaries with one state per id (`GET /projects?ids=1,2,3`); without it, scenario 10 fails. (2) Lists filtered by relation, with a limit and the total (`GET /quotes?projectId=42&limit=5`). (3) Distinct answers for gone, forbidden and unknown; without it, all become `unknown`. The app records each gap as a known exception.
+**API requirements.** (1) Batched summaries with one state per id (`GET /projects?ids=1,2,3`); without it, scenario 10 fails. (2) Lists filtered by relation, with a limit and the total (`GET /quotes?projectId=42&limit=5`). (3) Distinct answers for gone, forbidden and unknown; without it, all become `unknown`. The app records each gap as a known exception. [API contract](15-api-contract.md) sets the level and shape of each; the URLs above are examples.
 
 **Handed on.**
 - [Data consistency strategy](11-data-consistency-strategy.md): caching and batching behind `resolve`.

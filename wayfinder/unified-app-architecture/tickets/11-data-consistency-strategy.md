@@ -51,7 +51,7 @@ Resolved on 2026-12-06 by grilling. Two choices are recorded as ADRs: [reference
 - E2E: scenarios 1, 2 and 10, for each type or relation of the registry.
 - Review only: a list that is present but incomplete.
 
-**API requirements**, added to the three of [Object module interface](09-object-module-interface.md): (4) a creation returns at least the new id; (5) a version per object with conditional writes, otherwise last save wins; (6) optionally, summaries of related objects included in lists.
+**API requirements**, added to the three of [Object module interface](09-object-module-interface.md): (4) a creation returns at least the new id; (5) a version per object with conditional writes, otherwise last save wins; (6) optionally, summaries of related objects included in lists. [API contract](15-api-contract.md) sets the level and shape of each and adds two.
 
 **Handed on.**
 - [Incremental track scope](12-incremental-track-scope.md): which of these checks apply without the architecture.
