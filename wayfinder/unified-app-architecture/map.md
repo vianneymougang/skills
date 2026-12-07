@@ -9,7 +9,9 @@ Every architecture decision needed to write a spec is taken: a front-end archite
 - Research is concept-first: established models, patterns and literature are the sources; products only illustrate a concept.
 - Domain: front-end architecture for web apps. Conceptual base: OOUX (objects, relationships, attributes, one representation per object). Prior discussion: `research/product-unification.md`, `research/product-map-ooux-review.md`.
 - Skills to consult: `grilling` for decisions, `research` for research tickets, `codebase-design` for module shape, `domain-modeling` to record ADRs in `docs/adr/`, `prototype` for a throwaway answer to a design question.
-- Stacks: concept framework-agnostic; reference implementation in React (worksiteos, TanStack Query); Angular checked on paper for transposition.
+- Stacks: concept framework-agnostic; reference implementation in React with TanStack Query; Angular checked on paper for transposition.
+- worksiteos is a test case, never a reference. Every decision must be justified without it, for any app and any framework.
+- The spec separates each principle, valid everywhere, from its React implementation.
 - Scope: front end only, with explicit requirements on the API. Quality bar for publishing: quality scenarios as automated tests, architecture rules enforced by lint, trial migration of worksiteos without regression.
 - The public version must not depend on the author's personal workflow; personal bindings live in the author's own rules.
 - Research tickets run in subagents on the Sonnet model.
